@@ -2,6 +2,7 @@
 #define BASE_H
 
 #include <vector>
+#include <cmath>
 
 namespace kali3D {
 
@@ -39,6 +40,12 @@ namespace kali3D {
             void setPixel(const int x, const int y, const Color color);
             void clearBuffer(const Color color);
             void drawLine(int x0, int x1, int y0, int y1, const Color color);
+
+            Point2D project(const Point3D& point);
+            Point2D projectOblique(const Point3D& point);
+
+            void drawPoint3D(const Point3D& point, const Color color);
+            void drawLine3D(const Point3D& a, const Point3D& b, const Color color);
 
     };
 }

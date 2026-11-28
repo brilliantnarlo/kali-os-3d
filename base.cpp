@@ -49,3 +49,54 @@ void kali3D::Base::drawLine(int x0, int y0, int x1, int y1, const Color color) {
         }
     }
 }
+
+
+kali3D::Point2D kali3D::Base::project(const Point3D& point) {
+
+    return {
+        WIDTH / 2.0f + point.x,
+        HEIGHT / 2.0f - point.y
+    };
+}
+
+void kali3D::Base::drawPoint3D(const Point3D& point, const Color color) {
+
+    Point2D projected = project(point);
+
+    setPixel(
+        static_cast<int>(std::round(projected.x)),
+        static_cast<int>(std::round(projected.y)),
+        color
+    );
+}
+
+void kali3D::Base::drawLine3D(
+    const Point3D& a,
+    const Point3D& b,
+    const Color color
+) {
+
+    Point2D p0 = projectOblique(a);
+    Point2D p1 = projectOblique(b);
+
+    drawLine(
+        static_cast<int>(std::round(p0.x)),
+        static_cast<int>(std::round(p0.y)),
+        static_cast<int>(std::round(p1.x)),
+        static_cast<int>(std::round(p1.y)),
+        color
+    );
+}
+
+kali3D::Point2D kali3D::Base::projectOblique(
+    const Point3D& point
+) {
+
+    constexpr float depthFactor = 0.5f;
+
+    return {
+        WIDTH / 2.0f + point.x + point.z * depthFactor,
+
+        HEIGHT / 2.0f - point.y + point.z * depthFactor
+    };
+}

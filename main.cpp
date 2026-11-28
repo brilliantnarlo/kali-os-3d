@@ -23,31 +23,39 @@ namespace {
 
 int kali3D::Main::main(int argc, char** argv) {
 
-    kali3D::Base base;
+    kali3D::Base graphics;
 
-    base.clearBuffer({0, 0, 0});
+    graphics.clearBuffer({0, 0, 0});
 
-    Point2D vertices[4] = {
-        {240, 110},
-        {440, 110},
-        {440, 310},
-        {240, 310}
-    };
+    // X-axis
+    graphics.drawLine3D(
+        {-150, 0, 0},
+        {150, 0, 0},
+        {255, 0, 0}
+    );
 
-    Color white = {255, 255, 255};
+    // Y-axis
+    graphics.drawLine3D(
+        {0, -150, 0},
+        {0, 150, 0},
+        {0, 255, 0}
+    );
 
-    for (int i = 0; i < 4; i++) {
+    // Z-axis
+    graphics.drawLine3D(
+        {0, 0, -150},
+        {0, 0, 150},
+        {0, 0, 255}
+    );
 
-        int next = (i + 1) % 4;
+    // Origin
+    graphics.setPixel(
+        WIDTH / 2,
+        HEIGHT / 2,
+        {255, 255, 255}
+    );
 
-        base.drawLine(
-            vertices[i].x,
-            vertices[i].y,
-            vertices[next].x,
-            vertices[next].y,
-            white
-        );
-    }
+    
 
     return 0;
 }
