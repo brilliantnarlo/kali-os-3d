@@ -8,7 +8,18 @@ namespace kali3D {
     constexpr int WIDTH = 680;
     constexpr int HEIGHT = 420;
 
+    struct Point2D {
+        float x;
+        float y;
+    };
+
     struct Point3D {
+        float x;
+        float y;
+        float z;
+    };
+
+    struct Vector3D {
         float x;
         float y;
         float z;

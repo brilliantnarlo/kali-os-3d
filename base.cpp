@@ -1,4 +1,5 @@
 #include "base.h"
+#include <cstdlib>
 
 
 void kali3D::Base::setPixel(const int x, const int y, const Color color) {
