@@ -27,34 +27,47 @@ int kali3D::Main::main(int argc, char** argv) {
 
     graphics.clearBuffer({0, 0, 0});
 
-    // X-axis
-    graphics.drawLine3D(
-        {-150, 0, 0},
-        {150, 0, 0},
-        {255, 0, 0}
-    );
+    Point3D vertices[8] = {
 
-    // Y-axis
-    graphics.drawLine3D(
-        {0, -150, 0},
-        {0, 150, 0},
-        {0, 255, 0}
-    );
+    // Back face
+    {-50, -50, -50},  // Vertex 0
+    { 50, -50, -50},  // Vertex 1
+    { 50,  50, -50},  // Vertex 2
+    {-50,  50, -50},  // Vertex 3
 
-    // Z-axis
-    graphics.drawLine3D(
-        {0, 0, -150},
-        {0, 0, 150},
-        {0, 0, 255}
-    );
+    // Front face
+    {-50, -50,  50},  // Vertex 4
+    { 50, -50,  50},  // Vertex 5
+    { 50,  50,  50},  // Vertex 6
+    {-50,  50,  50}   // Vertex 7
+};
 
-    // Origin
-    graphics.setPixel(
-        WIDTH / 2,
-        HEIGHT / 2,
-        {255, 255, 255}
-    );
+    graphics.clearBuffer({0, 0, 0});
 
+    for (int i = 0; i < 8; i++) {
+
+        graphics.drawPoint3D(
+            vertices[i],
+            {255, 255, 255}
+        );
+    }
+
+    Color white {255, 255, 255};
+
+    graphics.drawLine3D(vertices[0], vertices[1], white);
+    graphics.drawLine3D(vertices[1], vertices[2], white);
+    graphics.drawLine3D(vertices[2], vertices[3], white);
+    graphics.drawLine3D(vertices[3], vertices[0], white);
+
+    graphics.drawLine3D(vertices[4], vertices[5], white);
+    graphics.drawLine3D(vertices[5], vertices[6], white);
+    graphics.drawLine3D(vertices[6], vertices[7], white);
+    graphics.drawLine3D(vertices[7], vertices[4], white);
+
+    graphics.drawLine3D(vertices[0], vertices[4], white);
+    graphics.drawLine3D(vertices[1], vertices[5], white);
+    graphics.drawLine3D(vertices[2], vertices[6], white);
+    graphics.drawLine3D(vertices[3], vertices[7], white);
     
 
     return 0;

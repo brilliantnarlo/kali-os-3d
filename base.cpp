@@ -61,7 +61,7 @@ kali3D::Point2D kali3D::Base::project(const Point3D& point) {
 
 void kali3D::Base::drawPoint3D(const Point3D& point, const Color color) {
 
-    Point2D projected = project(point);
+    Point2D projected = projectOblique(point);
 
     setPixel(
         static_cast<int>(std::round(projected.x)),
